@@ -1,1 +1,46 @@
 # cb-portfolio-website
+# Clarence Earl Baker Jr — Portfolio Website
+
+The personal portfolio website of **Clarence Earl Baker Jr**, a product manager based in St. Louis, MO.
+
+**Live site:** https://mcvp18.github.io
+
+The site shows my experience, projects and skills, and how to reach me. It has three pages:
+
+- **Home:** who I am, highlights, skills and tools, and contact details
+- **Experience:** my roles at The Cigna Group, SSM Integrated Health Technologies and Edward Jones
+- **Projects:** professional programs and personal projects, including the Brightwater Market case study
+
+## Built with
+
+- **HTML, CSS and JavaScript.** No frameworks or build tools, so the site loads fast and is easy to edit.
+- **Google Fonts:** Spectral for headings, Inter for body text.
+- **Font Awesome:** the LinkedIn and GitHub icons in the footer.
+- **GitHub Pages:** free hosting.
+- **Claude and Claude Code:** I planned the site like a product (goals, pages, design decisions and a test checklist), then built it step by step with AI.
+
+## Project structure
+
+```
+index.html        Page content
+css/styles.css    Look and layout (colors, fonts, frosted glass, phone layout)
+js/script.js      Behavior (page switching, "See more" sections, background dots)
+assets/           Photo, resume PDF, case study PDF, icon and link preview image
+```
+
+## Making changes
+
+- **Change text:** edit `index.html`. Each page and section is labeled with a comment.
+- **Swap the photo:** replace `assets/headshot.jpg` with a new photo of the same name. A 4:5 shape (portrait) at least 800 pixels wide works best.
+- **Update the resume:** replace `assets/BakerClarence_Resume.pdf` with a new PDF of the same name.
+- **Change colors or spacing:** edit `css/styles.css`. The main colors are listed at the top of the file.
+
+## Publishing
+
+The site publishes automatically from the `main` branch with GitHub Pages. After pushing a change, wait a minute or two, then refresh the live site.
+
+## Contact
+
+- Email: clarencebaker67@gmail.com
+- LinkedIn: https://www.linkedin.com/in/clarence-baker-jr/
+- GitHub: https://github.com/MCVP18
