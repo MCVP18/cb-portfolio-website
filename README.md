@@ -1,4 +1,3 @@
-# cb-portfolio-website
 # Clarence Earl Baker Jr — Portfolio Website
 
 The personal portfolio website of **Clarence Earl Baker Jr**, a product manager based in St. Louis, MO.
