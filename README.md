@@ -2,7 +2,7 @@
 
 The personal portfolio website of **Clarence Earl Baker Jr**, a product manager based in St. Louis, MO.
 
-**Live site:** https://mcvp18.github.io
+**Live site:** https://mcvp18.github.io/cb-portfolio-website
 
 The site shows my experience, projects and skills, and how to reach me. It has three pages:
 
@@ -23,8 +23,10 @@ The site shows my experience, projects and skills, and how to reach me. It has t
 ```
 index.html        Page content
 css/styles.css    Look and layout (colors, fonts, frosted glass, phone layout)
-js/script.js      Behavior (page switching, "See more" sections, background dots)
+js/script.js      Behavior (page switching, menu shadow, background dots)
 assets/           Photo, resume PDF, case study PDF, icon and link preview image
+PLAN.md           The build plan: goals, pages, design decisions and test checklist
+CLAUDE.md         Ground rules used while building the site with Claude Code
 ```
 
 ## Making changes
@@ -33,6 +35,8 @@ assets/           Photo, resume PDF, case study PDF, icon and link preview image
 - **Swap the photo:** replace `assets/headshot.jpg` with a new photo of the same name. A 4:5 shape (portrait) at least 800 pixels wide works best.
 - **Update the resume:** replace `assets/BakerClarence_Resume.pdf` with a new PDF of the same name.
 - **Change colors or spacing:** edit `css/styles.css`. The main colors are listed at the top of the file.
+- **Change the background dots:** edit the "Settings you can tweak" lines in `js/script.js` (how many dots, how far apart, how fast they move).
+- **Change the link preview** (what shows when the site is shared on LinkedIn or in a text): edit the title, description and `og:` tags at the top of `index.html`. If the site's address changes, update `og:url` and the two image addresses there too.
 
 ## Publishing
 

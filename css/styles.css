@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Clarence Baker Jr — portfolio website styles
+   --------------------------------------------------------------------------
+   Sections in this file, in order:
+     1. Colors and settings      6. Home: skills and tools
+     2. Page basics              7. Home: let's chat (contact)
+     3. Menu bar and buttons     8. Experience page
+     4. Frosted-glass look       9. Projects page
+     5. Home: about me          10. Footer
+                                11. Phone and tablet adjustments
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Colors and settings
+   Change a color here and it changes everywhere on the site.
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* Main colors */
+  --bg: #000000;                    /* page background */
+  --ink: #f1f1f3;                   /* main text */
+  --muted: #a3a5ad;                 /* secondary (gray) text */
+  --accent: #dc143c;                /* crimson: buttons, outlines, big numbers */
+  --accent-text: #ef4f69;           /* lighter crimson for small crimson text */
+  --accent-frost: rgba(220,20,60,.62); /* see-through crimson button fill */
+  --tint: rgba(220,20,60,.16);      /* light crimson: current menu item, hovers */
+
+  /* Lines and panels */
+  --line: #22191b;                  /* footer top border */
+  --panel: rgba(6,6,7,.78);         /* footer background */
+  --inner: rgba(255,255,255,.04);   /* boxes inside "See more" */
+  --card-edge: rgba(255,255,255,.12); /* card borders */
+
+  /* Frosted glass */
+  --frost: rgba(235,235,240,.04);   /* very light tint on glass surfaces */
+  --frost-edge: rgba(255,255,255,.12); /* menu bar bottom border */
+  --frost-hi: rgba(255,255,255,.10);   /* bright top edge on glass */
+  --bright: .85;                    /* how much the blur darkens what's behind */
+  --grain: .35;                     /* strength of the grain texture */
+
+  /* Soft shadow under the menu bar (once scrolled) and the photo */
+  --lift: 0 8px 30px rgba(0,0,0,.7), 0 1px 0 rgba(220,20,60,.18);
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Page basics
+   Fonts, text sizes, links, the background dots canvas, page switching.
+   -------------------------------------------------------------------------- */
+* { box-sizing: border-box; min-width: 0; }
+
+/* Leaves room so the sticky menu doesn't cover headings when jumping to them */
+html { scroll-padding-top: 72px; }
+
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* The moving dots sit behind everything */
+#net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+header, main, footer { position: relative; z-index: 1; }
+
+a { color: var(--accent-text); }
+
+/* Crimson outline when moving around the page with the keyboard (Tab key) */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Main content area: at most 1,240 px wide, centered */
+main { flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: clamp(32px,6vw,80px) max(5vw,16px); }
+
+/* Only one page (Home, Experience, Projects) shows at a time; it fades in */
+.page { display: none; }
+.page.on { display: block; animation: in .35s ease; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Headings and paragraphs */
+h1, h2, h3 { font-family: Spectral, Georgia, serif; font-weight: 600; line-height: 1.08; text-wrap: balance; margin: 0 0 .4em; }
+h1 { font-size: clamp(34px,5.2vw,56px); }
+h2 { font-size: clamp(28px,3.6vw,40px); }
+h3 { font-size: 22px; line-height: 1.2; }
+p { margin: 0 0 1em; max-width: 68ch; }
+.lead { font-size: clamp(17px,1.6vw,19px); color: var(--muted); }
+
+/* Cards: rounded boxes used across the site */
+.card { border-radius: 16px; padding: clamp(20px,3vw,32px); }
+
+
+/* --------------------------------------------------------------------------
+   3. Menu bar and buttons
+   Sticky bar at the top, the name on the left, links and Resume on the right.
+   -------------------------------------------------------------------------- */
+header { position: sticky; top: 0; z-index: 20; background: var(--frost); backdrop-filter: blur(14px) saturate(120%) brightness(var(--bright)); -webkit-backdrop-filter: blur(14px) saturate(120%) brightness(var(--bright)); border-bottom: 1px solid var(--frost-edge); box-shadow: inset 0 1px 0 var(--frost-hi); transition: box-shadow .25s; }
+
+/* Grain texture over the menu bar */
+header::before { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: var(--grain); mix-blend-mode: overlay; pointer-events: none; }
+header .bar { position: relative; }
+
+/* Soft shadow added by script.js once the page is scrolled */
+header.raised { box-shadow: inset 0 1px 0 var(--frost-hi), var(--lift); }
+
+.bar { max-width: 1240px; margin: 0 auto; padding: 10px max(5vw,16px); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+/* "Clarence Baker Jr" on the left */
+.brand { font: 600 20px/1 Spectral, Georgia, serif; color: var(--ink); text-decoration: none; margin-right: auto; padding: 10px 0; }
+
+/* Menu links */
+nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+nav a { color: var(--muted); text-decoration: none; font-weight: 500; padding: 10px 12px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current=page] { color: var(--ink); background: var(--tint); }   /* the current page */
+nav a:hover:not(.btn) { background: var(--frost); }
+nav a:not(.btn):not([aria-current]):not(:hover) { box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Buttons: "primary" is solid crimson, "ghost" is outlined */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 10px; font: 600 15px/1 Inter, sans-serif; text-decoration: none; border: 1px solid var(--accent); cursor: pointer; }
+.btn.primary { background: var(--accent-frost); color: #fff; border-color: var(--accent); }
+.btn.primary:hover { background: var(--accent); }
+.btn.ghost { background: var(--frost); color: var(--accent-text); }
+.btn.ghost:hover { background: var(--tint); }
+
+
+/* --------------------------------------------------------------------------
+   4. Frosted-glass look
+   Shared by cards, skill boxes, highlight tags, buttons and menu links:
+   a light tint, a blur of what's behind, a bright top edge and fine grain.
+   -------------------------------------------------------------------------- */
+.card, .traits div, .proof li { background: var(--frost); border: 1px solid var(--card-edge); }
+.card, .traits div, .btn, nav a, .proof li { position: relative; isolation: isolate; backdrop-filter: blur(14px) saturate(120%) brightness(var(--bright)); -webkit-backdrop-filter: blur(14px) saturate(120%) brightness(var(--bright)); box-shadow: inset 0 1px 0 var(--frost-hi); }
+
+/* Grain texture layer */
+.card::before, .traits div::before, .proof li::before, .btn::before, nav a[aria-current=page]::before, nav a:hover::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: var(--grain); mix-blend-mode: overlay; pointer-events: none; z-index: -1; }
+
+
+/* --------------------------------------------------------------------------
+   5. Home: about me
+   Photo and buttons on the left; name, role line, highlights and intro on the right.
+   -------------------------------------------------------------------------- */
+.about { display: grid; grid-template-columns: 280px minmax(0,1fr); gap: clamp(24px,4vw,48px); align-items: start; }
+.side { display: grid; gap: 16px; }
+.cta { display: grid; gap: 10px; }   /* "See my experience" / "See my projects" */
+.photo { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 16px; border: 1px solid var(--card-edge); box-shadow: var(--lift); }
+
+/* "Product Manager · St. Louis, MO · Open to relocation" */
+.role-line { margin: -4px 0 20px; font-size: clamp(17px,1.7vw,20px); font-weight: 600; color: var(--accent-text); letter-spacing: .01em; }
+.role-line .dot { color: var(--muted); margin: 0 10px; }
+
+/* Highlight tags (38 / 97% / 4) */
+.proof { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.proof li { display: flex; align-items: baseline; gap: 8px; padding: 8px 14px; border-radius: 12px; }
+.proof b { font: 600 22px/1 Spectral, Georgia, serif; color: var(--accent); }
+.proof span { font-size: 14px; color: var(--ink); }
+
+
+/* --------------------------------------------------------------------------
+   6. Home: skills and tools
+   Five frosted boxes of rounded tags; as many per row as fit.
+   -------------------------------------------------------------------------- */
+.traits { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+.traits div { padding: 16px; border-radius: 12px; }
+.traits b { display: block; margin-bottom: 2px; }
+.skills-wrap { margin-top: clamp(40px,6vw,72px); }
+.skills-title { font-size: clamp(24px,2.6vw,30px); line-height: 1.2; margin: 0; }
+.traits.skills { margin-top: 16px; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); }
+
+/* The rounded skill tags */
+.chips { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { flex: none; max-width: 100%; font-size: 13.5px; line-height: 1.35; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--card-edge); background: rgba(255,255,255,.05); overflow-wrap: break-word; }
+
+
+/* --------------------------------------------------------------------------
+   7. Home: let's chat (contact)
+   Note on the left; one box of contact rows on the right.
+   Also used by the GitHub box on the Projects page (.way, .gh).
+   -------------------------------------------------------------------------- */
+.contact { margin-top: clamp(64px,9vw,120px); display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.3fr); gap: clamp(24px,4vw,56px); align-items: start; }
+.contact .ways { margin-top: 0; }
+.ways { display: grid; gap: 12px; margin-top: 24px; }
+
+/* One contact row: label and value on the left, button on the right */
+.way { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; padding: 18px 22px; }
+.way span { color: var(--muted); font-size: 14px; }
+.way b { font-weight: 600; overflow-wrap: anywhere; }
+.way b.nowrap { white-space: nowrap; }   /* keeps the phone number on one line */
+.gh { margin-top: 18px; }
+
+/* All rows in one box, separated by thin lines */
+.ways.one { gap: 0; padding: 6px 0; }
+.ways.one .way { padding: 16px clamp(18px,2.4vw,26px); }
+.ways.one .way + .way { border-top: 1px solid var(--card-edge); }
+
+
+/* --------------------------------------------------------------------------
+   8. Experience page
+   Company groups (crimson line on the left) with role cards below.
+   -------------------------------------------------------------------------- */
+/* Page heading with the "View resume" button on the right */
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+
+/* Company heading */
+.company { border-left: 3px solid var(--accent); padding: 4px 0 4px clamp(16px,2vw,24px); margin-bottom: 24px; }
+.co-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; }
+.co-name { font-size: clamp(26px,3vw,34px); margin: 0; }
+.co-when { color: var(--muted); font-weight: 500; }
+.company .lead { margin: 10px 0 0; }
+.co-next { margin-top: clamp(40px,6vw,64px); }   /* space before the 2nd and 3rd companies */
+
+/* Role cards: dates on the left, details on the right */
+.timeline { display: grid; gap: 20px; }
+.role { display: grid; grid-template-columns: 200px minmax(0,1fr); gap: 24px; }
+.when { color: var(--muted); font-weight: 500; white-space: nowrap; }
+.when small { display: block; font-size: 14px; margin-top: 4px; white-space: normal; }
+.summary { margin: 4px 0 0; color: var(--muted); }
+
+/* "See more" / "See less" drop-down (also used on the Projects page) */
+.more { margin-top: 14px; }
+.more summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--accent); color: var(--accent-text); font-weight: 600; font-size: 15px; cursor: pointer; user-select: none; background: var(--frost); }
+.more summary::-webkit-details-marker { display: none; }   /* hides the default triangle */
+.more summary:hover { background: var(--tint); }
+.more summary svg { width: 16px; height: 16px; transition: transform .2s; }
+.more[open] summary svg { transform: rotate(180deg); }      /* flips the arrow when open */
+.more .t-close, .more[open] .t-open { display: none; }      /* swaps "See more" for "See less" */
+.more[open] .t-close { display: inline; }
+
+/* Responsibilities and Achievements boxes, side by side */
+.detail { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 14px; }
+.detail ul { margin: 0; padding-left: 18px; font-size: 15px; }
+.detail li { margin-bottom: 6px; }
+.detail li::marker { color: var(--accent-text); }
+
+
+/* --------------------------------------------------------------------------
+   9. Projects page
+   Professional projects on the left, personal projects on the right.
+   -------------------------------------------------------------------------- */
+.projects { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(28px,4vw,56px); margin-top: clamp(20px,3vw,36px); align-items: start; }
+.col-title { font-size: clamp(24px,2.6vw,30px); margin-bottom: 18px; }
+
+/* Professional project cards */
+.pro-list { display: grid; gap: 20px; }
+.pro h3 { margin-bottom: 6px; }
+.pro-when { margin: -2px 0 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.desc { color: var(--muted); }
+.pro .desc { margin-bottom: 0; }
+
+/* "What I did" and "What the outcome was", side by side */
+.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 14px; }
+
+/* Boxes inside "See more" (shared with the Experience page) */
+.inner { border: 1px solid var(--card-edge); border-radius: 12px; padding: 16px; background: var(--inner); }
+.inner h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--accent-text); }
+.inner p { margin: 0; font-size: 15px; }
+.inner p + p { margin-top: 8px; }
+
+/* "The four migrations" box */
+.systems { margin-top: 14px; }
+.systems ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.sys { border-top: 1px solid var(--card-edge); padding-top: 10px; }
+.sys-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.sys-head b { font-size: 16px; }
+.sys-move { font-size: 13px; color: var(--accent-text); font-weight: 600; }
+.sys-when { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.inner .sys-what { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.inner .sys-res { font-size: 14px; margin-top: 4px; }
+
+/* Personal project cards: two-by-two grid */
+.mini-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.mini { display: flex; flex-direction: column; padding: 22px; }
+.mini h3 { font-size: 20px; margin-bottom: 6px; }
+.mini p { flex: 1; font-size: 15px; color: var(--muted); }
+.mini a { font-weight: 600; text-decoration: none; font-size: 15px; margin-top: 8px; }
+.mini-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.soon { border-style: dashed; }   /* "Coming Soon" card */
+
+
+/* --------------------------------------------------------------------------
+   10. Footer
+   Copyright, email, LinkedIn and GitHub icons, Resume link.
+   -------------------------------------------------------------------------- */
+footer { border-top: 1px solid var(--line); background: var(--panel); }
+.foot { max-width: 1240px; margin: 0 auto; padding: 22px max(5vw,16px); display: flex; gap: 12px 28px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 14px; }
+.foot a { color: var(--muted); }
+.foot .sp { margin-right: auto; }
+
+/* LinkedIn and GitHub icons: gray, crimson on hover */
+.foot .ico { display: inline-grid; place-items: center; width: 44px; height: 44px; margin: -12px -6px; border-radius: 10px; text-decoration: none; color: var(--muted); transition: color .2s, background .2s; }
+.foot .ico:hover { color: var(--accent-text); background: var(--tint); }
+.foot .ico svg { width: 22px; height: 22px; }
+
+/* Backup words "LinkedIn" / "GitHub", hidden once the icon loads */
+.foot .ico:has(svg) .ico-fb { display: none; }
+.ico-fb { font-size: 14px; text-decoration: underline; }
+
+
+/* --------------------------------------------------------------------------
+   11. Phone and tablet adjustments
+   900 px and below: two-column areas stack.
+   600 px and below: phone layout, including the two-row menu.
+   -------------------------------------------------------------------------- */
+
+/* "Call me" button shows on phones only */
+@media (min-width: 601px) {
+  .mobile-only { display: none; }
+}
+
+@media (max-width: 900px) {
+  .projects, .contact { grid-template-columns: minmax(0,1fr); }
+  .role { grid-template-columns: minmax(0,1fr); gap: 8px; }
+}
+
+@media (max-width: 600px) {
+  /* Side-by-side boxes become one column */
+  .detail, .traits, .pair, .mini-grid, .systems ul { grid-template-columns: minmax(0,1fr); }
+
+  /* Home: photo → name and intro → buttons */
+  .about { grid-template-columns: minmax(0,1fr); }
+  .side { display: contents; }
+  .photo { order: 1; }
+  .about > div:not(.side) { order: 2; }
+  .cta { order: 3; }
+  .photo { max-width: 220px; }
+
+  /* Role line: "Open to relocation" moves to its own line */
+  .role-line .d2 { display: none; }
+  .role-line .reloc { display: block; }
+
+  /* Smaller skill boxes and tags */
+  .skills-wrap { margin-top: 36px; }
+  .traits.skills { gap: 8px; margin-top: 12px; }
+  .traits.skills > div { padding: 12px 14px; }
+  .traits.skills b { font-size: 15px; }
+  .chips { gap: 5px; margin-top: 6px; }
+  .chips li { font-size: 12.5px; padding: 3px 9px; }
+
+  /* Contact rows: buttons go full width under each row */
+  .ways.one .way { flex-direction: column; align-items: stretch; }
+  .ways.one .way .btn { width: 100%; }
+
+  /* Taller menu on phones, so leave more room above headings */
+  html { scroll-padding-top: 130px; }
+
+  /* Two-row phone menu: name + Resume on top, four links below */
+  .bar { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px 4px; align-items: center; }
+  nav { display: contents; }
+  .brand { grid-column: 1/3; grid-row: 1; padding: 0; font-size: 18px; white-space: nowrap; }
+  #resumeTop { grid-column: 3/5; grid-row: 1; justify-self: end; }
+  nav a:not(.btn) { grid-row: 2; justify-content: center; padding: 10px 2px; font-size: 15px; }
+}
+
+/* Very small phones: menu text shrinks slightly, and each link may borrow a
+   few pixels from the gap so the highlight fits around "Experience" */
+@media (max-width: 380px) {
+  nav a:not(.btn) { font-size: 13px; padding: 10px 0; margin: 0 -3px; }
+}
+
+/* Visitors who ask for less motion: no fade-in */
+@media (prefers-reduced-motion: reduce) {
+  .page.on { animation: none; }
+}
