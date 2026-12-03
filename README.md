@@ -24,7 +24,7 @@ The site shows my experience, projects and skills, and how to reach me. It has t
 index.html        Page content
 css/styles.css    Look and layout (colors, fonts, frosted glass, phone layout)
 js/script.js      Behavior (page switching, menu shadow, background dots)
-assets/           Photo, resume PDF, case study PDF, icon and link preview image
+assets/           Photo, resume PDF, case study PDF, project preview GIFs, icon and link preview image
 PLAN.md           The build plan: goals, pages, design decisions and test checklist
 CLAUDE.md         Ground rules used while building the site with Claude Code
 ```
