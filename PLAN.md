@@ -131,7 +131,7 @@ Used on the menu bar, every box and card, the highlight tags and all buttons:
 - Smallest text: 12.5 px (skill tags on phones). Nothing smaller.
 
 ### Layout
-- Content is at most 1,240 px wide, centered, with side padding of `max(5vw, 16px)`.
+- Content is at most 1,680 px wide, centered, with side padding of `max(3vw, 16px)`. Phones (600 px and below) keep `max(5vw, 16px)`.
 - Breakpoints: **900 px** (two-column areas stack) and **600 px** (phone layout).
 - **Phone menu:** two rows. Top row has the name on the left and Resume on the right. Bottom row has Home, Experience, Projects and Contact spread evenly. Below 380 px, menu text shrinks slightly.
 - On phones, Home stacks as photo → name, role line, highlights and intro → buttons → skills → contact.
