@@ -28,8 +28,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
-<!-- All styling -->
-<link rel="stylesheet" href="css/styles.css">
+<!-- All styling. Raise the ?v= number whenever styles.css changes, so browsers
+     fetch the new file instead of reusing an old saved copy. -->
+<link rel="stylesheet" href="css/styles.css?v=2">
 </head>
 <body>
 <!-- Moving background dots (drawn by js/script.js) -->
@@ -324,7 +325,7 @@
  </div>
 </footer>
 
-<!-- Page switching, menu shadow and background dots -->
-<script src="js/script.js"></script>
+<!-- Page switching, menu shadow and background dots (raise ?v= when script.js changes) -->
+<script src="js/script.js?v=2"></script>
 </body>
 </html>
