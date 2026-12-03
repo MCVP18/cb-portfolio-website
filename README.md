@@ -35,6 +35,7 @@ CLAUDE.md         Ground rules used while building the site with Claude Code
 - **Swap the photo:** replace `assets/headshot.jpg` with a new photo of the same name. A 4:5 shape (portrait) at least 800 pixels wide works best.
 - **Update the resume:** replace `assets/BakerClarence_Resume.pdf` with a new PDF of the same name.
 - **Change colors or spacing:** edit `css/styles.css`. The main colors are listed at the top of the file.
+- **After changing `styles.css` or `script.js`:** raise the `?v=` number on its line in `index.html` (for example `?v=2` to `?v=3`). Browsers keep a saved copy of these files for up to 10 minutes; the new number makes them fetch the updated file right away.
 - **Change the background dots:** edit the "Settings you can tweak" lines in `js/script.js` (how many dots, how far apart, how fast they move).
 - **Change the link preview** (what shows when the site is shared on LinkedIn or in a text): edit the title, description and `og:` tags at the top of `index.html`. If the site's address changes, update `og:url` and the two image addresses there too.
 
