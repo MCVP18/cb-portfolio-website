@@ -271,6 +271,14 @@ nav a:not(.btn):not([aria-current]):not(:hover) { box-shadow: none; backdrop-fil
 .mini-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .soon { border-style: dashed; }   /* "Coming Soon" card */
 
+/* Case study cards with a preview take the full width of the column */
+.mini.wide { grid-column: 1 / -1; }
+
+/* Moving preview at the top of a project card (links to the prototype) */
+.mini a.preview { display: block; margin: 0 0 14px; border-radius: 10px; overflow: hidden; border: 1px solid var(--card-edge); line-height: 0; transition: border-color .2s; }
+.mini a.preview:hover { border-color: var(--accent-text); }
+.preview img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
 
 /* --------------------------------------------------------------------------
    10. Footer
