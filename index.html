@@ -41,7 +41,7 @@
 </script>
 <!-- All styling. Raise the ?v= number whenever styles.css changes, so browsers
      fetch the new file instead of reusing an old saved copy. -->
-<link rel="stylesheet" href="css/styles.css?v=7">
+<link rel="stylesheet" href="css/styles.css?v=8">
 </head>
 <body>
 <!-- Moving background dots (drawn by js/script.js) -->
@@ -50,7 +50,8 @@
 <!-- MENU BAR (every page) -->
 <header>
  <div class="bar">
-  <a class="brand" href="#home">Clarence Baker Jr</a>
+  <!-- "CB" logo (matches the browser-tab icon); goes to Home and still carries the full name -->
+  <a class="brand" href="#home" aria-label="Clarence Baker Jr, Home" title="Clarence Baker Jr">CB</a>
   <nav aria-label="Main">
    <a href="#home">Home</a>
    <a href="#experience">Experience</a>
