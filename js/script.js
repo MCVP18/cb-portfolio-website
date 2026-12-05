@@ -3,7 +3,8 @@
    --------------------------------------------------------------------------
    1. Page switching (Home, Experience, Projects, Contact)
    2. Menu bar shadow when scrolling
-   3. Background dots
+   3. Light and dark theme
+   4. Background dots
    The "See more" drop-downs need no script: they use the browser's own
    <details> element, styled in styles.css.
    ========================================================================== */
@@ -62,11 +63,53 @@
 
 
  /* ------------------------------------------------------------------------
-    3. Background dots
+    3. Light and dark theme
+    The small script at the top of index.html already picked a theme
+    (a saved choice, otherwise the device setting). The sun / moon button
+    switches themes and saves the choice on this device. Until someone
+    presses it, the site keeps following the device setting, even if that
+    setting changes while the page is open.
+    ------------------------------------------------------------------------ */
+ const root = document.documentElement;
+ const themeBtn = document.getElementById('themeBtn');
+ const deviceLight = matchMedia('(prefers-color-scheme: light)');
+
+ // The choice saved with the button, or null if there isn't one.
+ function savedTheme() {
+  let m = null;
+  try { m = localStorage.getItem('theme'); } catch (e) {}
+  return m === 'light' || m === 'dark' ? m : null;
+ }
+
+ // Shows a theme and updates the button's label to match.
+ function setTheme(mode) {
+  root.setAttribute('data-mode', mode);
+  const label = 'Switch to ' + (mode === 'light' ? 'dark' : 'light') + ' theme';
+  themeBtn.setAttribute('aria-label', label);
+  themeBtn.title = label;
+  dispatchEvent(new Event('themechange'));   // lets the dots redraw in the new colors
+ }
+
+ themeBtn.addEventListener('click', () => {
+  const mode = root.getAttribute('data-mode') === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('theme', mode); } catch (e) {}
+  setTheme(mode);
+ });
+
+ deviceLight.addEventListener('change', () => {
+  if (!savedTheme()) setTheme(deviceLight.matches ? 'light' : 'dark');
+ });
+
+ setTheme(root.getAttribute('data-mode') === 'light' ? 'light' : 'dark');
+
+
+ /* ------------------------------------------------------------------------
+    4. Background dots
     Crimson dots drift slowly on a <canvas> behind the page. Dots that are
     close together are joined by faint lines, and dots near the mouse
     drift toward it. If the visitor's device asks for reduced motion,
-    one still picture is drawn instead.
+    one still picture is drawn instead. The colors come from the
+    --net-... settings in styles.css, so they change with the theme.
     ------------------------------------------------------------------------ */
 
  // Settings you can tweak
@@ -76,12 +119,25 @@
  const PHONE_DOTS = 65;    // number of dots on phones (screens under 600 px wide)
  const MAX_DOTS = 180;     // most dots on larger screens
  const SPACING = 8000;     // one dot per this many square pixels of screen (smaller = more dots)
- const lineColor = '220,60,90', dotFill = '220,20,60';   // red, green, blue
 
  const c = document.getElementById('net'), x = c.getContext('2d');
  const still = matchMedia('(prefers-reduced-motion: reduce)');
  let W, H, dots = [], dpr = 1;
  const mouse = { x: -9999, y: -9999 };   // off screen until the mouse moves
+
+ // Dot and line colors, read from styles.css for the current theme.
+ let lineColor, dotFill, lineA, dotA;
+ function readColors() {
+  const s = getComputedStyle(root), v = n => s.getPropertyValue(n).trim();
+  lineColor = v('--net-line') || '220,60,90';
+  dotFill = v('--net-dot') || '220,20,60';
+  lineA = parseFloat(v('--net-line-a')) || .24;
+  dotA = parseFloat(v('--net-dot-a')) || .6;
+ }
+ readColors();
+
+ // When the theme changes, pick up the new colors (and redraw the still picture).
+ addEventListener('themechange', () => { readColors(); if (still.matches) frame(); });
 
  // Sizes the canvas to the window and scatters a fresh set of dots.
  function setup() {
@@ -120,11 +176,11 @@
    const a = dots[i];
    for (let j = i + 1; j < dots.length; j++) {
     const b = dots[j], dd = Math.hypot(a.x - b.x, a.y - b.y);
-    if (dd < LINK) { x.strokeStyle = `rgba(${lineColor},${(1 - dd / LINK) * .24})`; x.lineWidth = 1; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    if (dd < LINK) { x.strokeStyle = `rgba(${lineColor},${(1 - dd / LINK) * lineA})`; x.lineWidth = 1; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
    }
    const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-   if (md < REACH) { x.strokeStyle = `rgba(${lineColor},${(1 - md / REACH) * .4})`; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(mouse.x, mouse.y); x.stroke(); }
-   x.fillStyle = `rgba(${dotFill},.6)`; x.beginPath(); x.arc(a.x, a.y, 2, 0, Math.PI * 2); x.fill();
+   if (md < REACH) { x.strokeStyle = `rgba(${lineColor},${(1 - md / REACH) * lineA * 5 / 3})`; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(mouse.x, mouse.y); x.stroke(); }   // mouse lines: a little stronger
+   x.fillStyle = `rgba(${dotFill},${dotA})`; x.beginPath(); x.arc(a.x, a.y, 2, 0, Math.PI * 2); x.fill();
   }
 
   if (moving) requestAnimationFrame(frame);   // keep animating
