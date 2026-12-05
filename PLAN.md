@@ -85,11 +85,10 @@ Two columns on desktop, stacked on phones.
 - **Professional projects** (left, wider column), each card with title, dates, description and a **See more** button that reveals **What I did** and **What the outcome was** side by side:
   1. **BC1 Functional SLO and MINC Initiative** (Aug 2025 – Nov 2026)
   2. **Monitoring Platform Modernization Program** (May 2025 – Mar 2026). Its "See more" also shows a **"The four migrations"** box: a two-column grid (one column on phones) listing Assure1, SevOne, Tivoli and Prognosis, each with its system change, dates, what it does and its result.
-- **Personal projects** (right column), a two-by-two grid of smaller cards:
+- **Personal projects** (right column), three cards stacked full width (each case study has a moving preview at the top):
   1. **Brightwater Market Case Study:** links **View prototype →** (https://mcvp18.github.io/brightwater-market-alert/) and **View case study →** (the PDF in `assets/`)
   2. **SidelineReel Case Study:** links **View prototype →** (https://mcvp18.github.io/sidelinereel-case-study/) and **View case study →** (https://github.com/MCVP18/sidelinereel-case-study/blob/main/SidelineReel_What_We_Build_Next.md)
   3. **My Portfolio Website:** **View on GitHub →** (https://github.com/MCVP18/cb-portfolio-website)
-  4. **Coming Soon** (no link)
 - Under the grid: a **GitHub** box, "Here's where you can see my repos and the code behind my projects," with a **View my repos** button → https://github.com/MCVP18?tab=repositories
 
 ### Footer (every page)

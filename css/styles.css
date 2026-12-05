@@ -265,14 +265,13 @@ nav a:not(.btn):not([aria-current]):not(:hover) { box-shadow: none; backdrop-fil
 .inner .sys-what { color: var(--muted); font-size: 14px; margin-top: 2px; }
 .inner .sys-res { font-size: 14px; margin-top: 4px; }
 
-/* Personal project cards: two-by-two grid */
+/* Personal project cards: two-column grid (cards marked "wide" take the full row) */
 .mini-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
 .mini { display: flex; flex-direction: column; padding: 22px; }
 .mini h3 { font-size: 20px; margin-bottom: 6px; }
 .mini p { flex: 1; font-size: 15px; color: var(--muted); }
 .mini a { font-weight: 600; text-decoration: none; font-size: 15px; margin-top: 8px; }
 .mini-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.soon { border-style: dashed; }   /* "Coming Soon" card */
 
 /* Case study cards with a preview take the full width of the column */
 .mini.wide { grid-column: 1 / -1; }
