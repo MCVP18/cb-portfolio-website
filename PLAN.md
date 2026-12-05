@@ -60,7 +60,7 @@ The site is one HTML file with **three pages** shown one at a time: **Home, Expe
 ### Menu bar (every page)
 - Left: **"Clarence Baker Jr"** (short name; links to `#home`).
 - Right: **Home, Experience, Projects, Contact**, then a crimson **Resume** button.
-- The current page's link is highlighted with a frosted pill with a light crimson tint.
+- The current page's link is highlighted in solid red with white text.
 - **Contact** goes to the Home page and scrolls to the "Let's chat" section; "Contact" stays highlighted.
 - Sticky at the top of the screen with a frosted-glass look. Gains a soft shadow once the page is scrolled.
 
@@ -85,7 +85,7 @@ Two columns on desktop, stacked on phones.
 - **Professional projects** (left, wider column), each card with title, dates, description and a **See more** button that reveals **What I did** and **What the outcome was** side by side:
   1. **BC1 Functional SLO and MINC Initiative** (Aug 2025 – Nov 2026)
   2. **Monitoring Platform Modernization Program** (May 2025 – Mar 2026). Its "See more" also shows a **"The four migrations"** box: a two-column grid (one column on phones) listing Assure1, SevOne, Tivoli and Prognosis, each with its system change, dates, what it does and its result.
-- **Personal projects** (right column), three cards stacked full width (each has a moving preview at the top; the portfolio card's shows the site switching between dark and light):
+- **Personal projects** (right column), three cards stacked full width (each has a moving preview at the top; the portfolio card's shows the site on a phone screen, switching pages and opening a "See more" section):
   1. **Brightwater Market Case Study:** links **View prototype →** (https://mcvp18.github.io/brightwater-market-alert/) and **View case study →** (the PDF in `assets/`)
   2. **SidelineReel Case Study:** links **View prototype →** (https://mcvp18.github.io/sidelinereel-case-study/) and **View case study →** (https://github.com/MCVP18/sidelinereel-case-study/blob/main/SidelineReel_What_We_Build_Next.md)
   3. **My Portfolio Website:** **View on GitHub →** (https://github.com/MCVP18/cb-portfolio-website)
@@ -104,7 +104,7 @@ Two columns on desktop, stacked on phones.
 
 ## 6. Design
 
-The site has a **dark theme** (below) and a **light theme**. It follows each visitor's device setting, and a sun / moon button in the menu (between Contact and Resume) switches themes and remembers the choice on that device. The light theme uses an off-white page (`#f8f8f9`), near-black text (`#18181b`), crimson `#c8102e` (`#b0102c` for small text), a gray frosted glass (`brightness(.71)`, no white tint) with deeper text on it (`#3a3b41` gray, `#7d0a1f` small crimson, `#a80d26` big numbers), and bold (700) text throughout. Its colors are in the `data-mode="light"` block at the top of `styles.css`.
+The site uses a **dark theme only**: no light mode and no theme switch.
 
 ### Colors
 | Use | Value |
@@ -116,7 +116,7 @@ The site has a **dark theme** (below) and a **light theme**. It follows each vis
 | Lighter crimson for **small** crimson text (links, "See more", box labels, role line, list markers) | `#ef4f69` (meets readability contrast on the dark boxes) |
 | Frosted red button fill | `rgba(220,20,60,.62)`, solid `#dc143c` on hover |
 | Light crimson tint (hovers) | `rgba(220,20,60,.16)` |
-| Current menu tab: solid red with white text (`--active`) | `rgba(220,20,60,.62)`; light theme `rgba(200,16,46,.92)` |
+| Current menu tab: solid red with white text (`--active`) | `rgba(220,20,60,.62)` |
 
 ### Frosted-glass recipe
 Used on the menu bar, every box and card, the highlight tags and all buttons:
@@ -133,7 +133,7 @@ Used on the menu bar, every box and card, the highlight tags and all buttons:
 ### Layout
 - Content is at most 1,680 px wide, centered, with side padding of `max(3vw, 16px)`. Phones (600 px and below) keep `max(5vw, 16px)`.
 - Breakpoints: **900 px** (two-column areas stack) and **600 px** (phone layout).
-- **Phone menu:** two rows. Top row has the CB logo on the left, and the theme button and Resume on the right. Bottom row has Home, Experience, Projects and Contact spread evenly. Below 380 px, menu text shrinks slightly.
+- **Phone menu:** two rows. Top row has the CB logo on the left and Resume on the right. Bottom row has Home, Experience, Projects and Contact spread evenly. Below 380 px, menu text shrinks slightly.
 - On phones, Home stacks as photo → name, role line, highlights and intro → buttons → skills → contact.
 
 ---
