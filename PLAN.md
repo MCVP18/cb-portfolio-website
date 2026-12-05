@@ -115,7 +115,8 @@ The site has a **dark theme** (below) and a **light theme**. It follows each vis
 | Crimson (buttons, outlines, big numbers, dots) | `#dc143c` |
 | Lighter crimson for **small** crimson text (links, "See more", box labels, role line, list markers) | `#ef4f69` (meets readability contrast on the dark boxes) |
 | Frosted red button fill | `rgba(220,20,60,.62)`, solid `#dc143c` on hover |
-| Light crimson tint (current menu item, outlined-button hover) | `rgba(220,20,60,.16)` |
+| Light crimson tint (hovers) | `rgba(220,20,60,.16)` |
+| Current menu tab: solid red with white text (`--active`) | `rgba(220,20,60,.62)`; light theme `rgba(200,16,46,.92)` |
 
 ### Frosted-glass recipe
 Used on the menu bar, every box and card, the highlight tags and all buttons:

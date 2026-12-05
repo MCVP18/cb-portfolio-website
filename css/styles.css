@@ -29,7 +29,8 @@
   --accent: #dc143c;                /* crimson: buttons, outlines, big numbers */
   --accent-text: #ef4f69;           /* lighter crimson for small crimson text */
   --accent-frost: rgba(220,20,60,.62); /* see-through crimson button fill */
-  --tint: rgba(220,20,60,.16);      /* light crimson: current menu item, hovers */
+  --tint: rgba(220,20,60,.16);      /* light crimson: hovers */
+  --active: rgba(220,20,60,.62);    /* solid red behind the current menu tab */
 
   /* Lines and panels */
   --line: #22191b;                  /* footer top border */
@@ -69,6 +70,7 @@
   --accent-text: #b0102c;
   --accent-frost: rgba(200,16,46,.86);
   --tint: rgba(200,16,46,.12);
+  --active: rgba(200,16,46,.92);
 
   /* Lines and panels */
   --line: #e3dcdd;
@@ -164,8 +166,9 @@ header.raised { box-shadow: inset 0 1px 0 var(--frost-hi), var(--lift); }
 nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
 nav a { color: var(--muted); text-decoration: none; font-weight: 500; padding: 10px 12px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; }
 nav a:hover { color: var(--ink); }
-nav a[aria-current=page] { color: var(--ink); background: var(--tint); }   /* the current page */
 nav a:hover:not(.btn) { background: var(--frost); }
+/* The current page: solid red with white text, also while hovered (keep after the hover rule) */
+nav a[aria-current=page], nav a[aria-current=page]:hover { color: #fff; background: var(--active); }
 nav a:not(.btn):not([aria-current]):not(:hover) { box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* Buttons: "primary" is solid crimson, "ghost" is outlined */
@@ -422,6 +425,12 @@ footer { border-top: 1px solid var(--line); background: var(--panel); }
   .brand { grid-column: 1/3; grid-row: 1; justify-self: start; }
   .top-actions { grid-column: 3/5; grid-row: 1; justify-self: end; margin-left: 0; }
   nav a:not(.btn) { grid-row: 2; justify-content: center; padding: 10px 2px; font-size: 15px; }
+}
+
+/* Phones 410 px and under: each menu link borrows 2 px from the gap on each
+   side, so the red highlight on the current tab has room around "Experience" */
+@media (max-width: 410px) {
+  nav a:not(.btn) { padding-left: 0; padding-right: 0; margin: 0 -2px; }
 }
 
 /* Very small phones: menu text shrinks slightly, and each link may borrow a
