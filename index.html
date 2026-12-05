@@ -27,10 +27,21 @@
 <!-- Google Fonts: Spectral (headings) and Inter (everything else) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- Picks the light or dark theme before the page draws, so it never flashes
+     the wrong colors: a choice saved with the sun / moon button wins,
+     otherwise the visitor's device setting decides. -->
+<script>
+ (function () {
+  var mode = null;
+  try { mode = localStorage.getItem('theme'); } catch (e) {}
+  if (mode !== 'light' && mode !== 'dark') mode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-mode', mode);
+ })();
+</script>
 <!-- All styling. Raise the ?v= number whenever styles.css changes, so browsers
      fetch the new file instead of reusing an old saved copy. -->
-<link rel="stylesheet" href="css/styles.css?v=5">
+<link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body>
 <!-- Moving background dots (drawn by js/script.js) -->
@@ -45,7 +56,16 @@
    <a href="#experience">Experience</a>
    <a href="#projects">Projects</a>
    <a href="#contact">Contact</a>
-   <a href="assets/BakerClarence_Resume.pdf?v=2" target="_blank" rel="noopener noreferrer" class="btn primary" id="resumeTop">Resume</a>
+   <!-- Theme button (sun / moon) and Resume, kept together on the right -->
+   <span class="top-actions">
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+     <!-- Sun: shown in the dark theme -->
+     <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+     <!-- Moon: shown in the light theme -->
+     <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+    </button>
+    <a href="assets/BakerClarence_Resume.pdf?v=2" target="_blank" rel="noopener noreferrer" class="btn primary" id="resumeTop">Resume</a>
+   </span>
   </nav>
  </div>
 </header>
@@ -324,7 +344,7 @@
  </div>
 </footer>
 
-<!-- Page switching, menu shadow and background dots (raise ?v= when script.js changes) -->
-<script src="js/script.js?v=2"></script>
+<!-- Page switching, menu shadow, light / dark theme and background dots (raise ?v= when script.js changes) -->
+<script src="js/script.js?v=3"></script>
 </body>
 </html>

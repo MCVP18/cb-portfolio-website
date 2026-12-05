@@ -104,7 +104,7 @@ Two columns on desktop, stacked on phones.
 
 ## 6. Design
 
-The site uses a **dark theme only**: no light mode and no theme switch.
+The site has a **dark theme** (below) and a **light theme**. It follows each visitor's device setting, and a sun / moon button in the menu (between Contact and Resume) switches themes and remembers the choice on that device. The light theme uses an off-white page (`#f8f8f9`), near-black text (`#18181b`), crimson `#c8102e` (`#b0102c` for small text), a gray frosted glass (`brightness(.71)`, no white tint) with deeper text on it (`#3a3b41` gray, `#7d0a1f` small crimson, `#a80d26` big numbers), and bold (700) text throughout. Its colors are in the `data-mode="light"` block at the top of `styles.css`.
 
 ### Colors
 | Use | Value |

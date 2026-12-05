@@ -8,12 +8,16 @@
      4. Frosted-glass look       9. Projects page
      5. Home: about me          10. Footer
                                 11. Phone and tablet adjustments
+                                12. Light theme: bold text (keep last)
    ========================================================================== */
 
 
 /* --------------------------------------------------------------------------
    1. Colors and settings
    Change a color here and it changes everywhere on the site.
+   The first block is the dark theme; the second block (data-mode="light")
+   holds the light theme's colors. The small script at the top of
+   index.html picks which one shows.
    -------------------------------------------------------------------------- */
 :root {
   color-scheme: dark;
@@ -39,10 +43,62 @@
   --frost-hi: rgba(255,255,255,.10);   /* bright top edge on glass */
   --bright: .85;                    /* how much the blur darkens what's behind */
   --grain: .35;                     /* strength of the grain texture */
+  --chip: rgba(255,255,255,.05);    /* fill of the rounded skill tags */
 
   /* Soft shadow under the menu bar (once scrolled) and the photo */
   --lift: 0 8px 30px rgba(0,0,0,.7), 0 1px 0 rgba(220,20,60,.18);
+
+  /* Background dots (read by script.js): red, green, blue, then strength */
+  --net-line: 220,60,90;            /* lines between dots */
+  --net-dot: 220,20,60;             /* the dots */
+  --net-line-a: .24;                /* line strength (0 to 1) */
+  --net-dot-a: .6;                  /* dot strength (0 to 1) */
 }
+
+/* Light theme: off-white page, near-black text, slightly deeper crimson.
+   Frosted surfaces darken what's behind them to a gray glass, about 30%
+   darker than white, so they stand out from the page. */
+:root[data-mode="light"] {
+  color-scheme: light;
+
+  /* Main colors */
+  --bg: #f8f8f9;
+  --ink: #18181b;
+  --muted: #56575e;
+  --accent: #c8102e;
+  --accent-text: #b0102c;
+  --accent-frost: rgba(200,16,46,.86);
+  --tint: rgba(200,16,46,.12);
+
+  /* Lines and panels */
+  --line: #e3dcdd;
+  --panel: rgba(248,248,249,.88);
+  --inner: rgba(255,255,255,.18);
+  --card-edge: rgba(0,0,0,.16);
+
+  /* Frosted glass (no white haze, so the gray stays clear) */
+  --frost: transparent;
+  --frost-edge: rgba(0,0,0,.14);
+  --frost-hi: rgba(255,255,255,.35);
+  --bright: .71;
+  --grain: .25;
+  --chip: rgba(255,255,255,.22);
+
+  --lift: 0 8px 30px rgba(0,0,0,.18), 0 1px 0 rgba(200,16,46,.18);
+
+  --net-line: 200,16,46;
+  --net-dot: 200,16,46;
+  --net-line-a: .3;
+  --net-dot-a: .55;
+}
+
+/* Light theme: text sitting on the gray glass uses a deeper gray and deeper
+   crimson so it stays easy to read. Text on the page itself is unchanged. */
+:root[data-mode="light"] :is(header, .card, .traits div, .proof li, .btn.ghost) {
+  --muted: #3a3b41;
+  --accent-text: #7d0a1f;
+}
+:root[data-mode="light"] .proof b { color: #a80d26; }   /* big highlight numbers */
 
 
 /* --------------------------------------------------------------------------
@@ -118,6 +174,14 @@ nav a:not(.btn):not([aria-current]):not(:hover) { box-shadow: none; backdrop-fil
 .btn.ghost { background: var(--frost); color: var(--accent-text); }
 .btn.ghost:hover { background: var(--tint); }
 
+/* Theme button (sun / moon) and Resume, side by side at the right */
+.top-actions { display: inline-flex; align-items: center; gap: 8px; margin-left: 4px; }
+.theme-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 10px; border: 1px solid var(--card-edge); background: var(--frost); color: var(--ink); cursor: pointer; }
+.theme-btn:hover { background: var(--tint); }
+.theme-btn svg { width: 20px; height: 20px; }
+.theme-btn .ic-moon, [data-mode="light"] .theme-btn .ic-sun { display: none; }   /* shows the theme it switches to */
+[data-mode="light"] .theme-btn .ic-moon { display: block; }
+
 
 /* --------------------------------------------------------------------------
    4. Frosted-glass look
@@ -125,10 +189,10 @@ nav a:not(.btn):not([aria-current]):not(:hover) { box-shadow: none; backdrop-fil
    a light tint, a blur of what's behind, a bright top edge and fine grain.
    -------------------------------------------------------------------------- */
 .card, .traits div, .proof li { background: var(--frost); border: 1px solid var(--card-edge); }
-.card, .traits div, .btn, nav a, .proof li { position: relative; isolation: isolate; backdrop-filter: blur(14px) saturate(120%) brightness(var(--bright)); -webkit-backdrop-filter: blur(14px) saturate(120%) brightness(var(--bright)); box-shadow: inset 0 1px 0 var(--frost-hi); }
+.card, .traits div, .btn, nav a, .proof li, .theme-btn { position: relative; isolation: isolate; backdrop-filter: blur(14px) saturate(120%) brightness(var(--bright)); -webkit-backdrop-filter: blur(14px) saturate(120%) brightness(var(--bright)); box-shadow: inset 0 1px 0 var(--frost-hi); }
 
 /* Grain texture layer */
-.card::before, .traits div::before, .proof li::before, .btn::before, nav a[aria-current=page]::before, nav a:hover::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: var(--grain); mix-blend-mode: overlay; pointer-events: none; z-index: -1; }
+.card::before, .traits div::before, .proof li::before, .btn::before, .theme-btn::before, nav a[aria-current=page]::before, nav a:hover::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: var(--grain); mix-blend-mode: overlay; pointer-events: none; z-index: -1; }
 
 
 /* --------------------------------------------------------------------------
@@ -165,7 +229,7 @@ nav a:not(.btn):not([aria-current]):not(:hover) { box-shadow: none; backdrop-fil
 
 /* The rounded skill tags */
 .chips { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.chips li { flex: none; max-width: 100%; font-size: 13.5px; line-height: 1.35; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--card-edge); background: rgba(255,255,255,.05); overflow-wrap: break-word; }
+.chips li { flex: none; max-width: 100%; font-size: 13.5px; line-height: 1.35; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--card-edge); background: var(--chip); overflow-wrap: break-word; }
 
 
 /* --------------------------------------------------------------------------
@@ -351,11 +415,11 @@ footer { border-top: 1px solid var(--line); background: var(--panel); }
   /* Taller menu on phones, so leave more room above headings */
   html { scroll-padding-top: 130px; }
 
-  /* Two-row phone menu: name + Resume on top, four links below */
+  /* Two-row phone menu: name, theme button and Resume on top, four links below */
   .bar { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px 4px; align-items: center; }
   nav { display: contents; }
   .brand { grid-column: 1/3; grid-row: 1; padding: 0; font-size: 18px; white-space: nowrap; }
-  #resumeTop { grid-column: 3/5; grid-row: 1; justify-self: end; }
+  .top-actions { grid-column: 3/5; grid-row: 1; justify-self: end; margin-left: 0; }
   nav a:not(.btn) { grid-row: 2; justify-content: center; padding: 10px 2px; font-size: 15px; }
 }
 
@@ -363,9 +427,20 @@ footer { border-top: 1px solid var(--line); background: var(--panel); }
    few pixels from the gap so the highlight fits around "Experience" */
 @media (max-width: 380px) {
   nav a:not(.btn) { font-size: 13px; padding: 10px 0; margin: 0 -3px; }
+  .brand { font-size: 16px; }   /* keeps the name clear of the theme button */
+  .top-actions { gap: 6px; }
+  #resumeTop { padding-left: 12px; padding-right: 12px; }
 }
 
 /* Visitors who ask for less motion: no fade-in */
 @media (prefers-reduced-motion: reduce) {
   .page.on { animation: none; }
 }
+
+
+/* --------------------------------------------------------------------------
+   12. Light theme: bold text
+   In the light theme every piece of text uses the bold weight (700).
+   Keep this section last in the file so it wins over the weights above.
+   -------------------------------------------------------------------------- */
+[data-mode="light"] body, [data-mode="light"] body * { font-weight: 700; }
