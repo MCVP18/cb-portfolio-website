@@ -67,7 +67,7 @@ The site is one HTML file with **three pages** shown one at a time: **Home, Expe
 ### Home
 1. **About section** (two columns on desktop):
    - Left: photo (rounded, 4:5 shape), then two stacked full-width buttons: **See my experience** (solid crimson) and **See my projects** (outlined).
-   - Right: name **"Clarence Earl Baker Jr"** (large heading); the line **"Product Manager · St. Louis, MO · Open to relocation"** in crimson; then the three-paragraph intro (a larger gray lead line, a paragraph on the path at The Cigna Group, and a short personal line). The highlight tags (38 / 97% / 4) were removed for now; their `.proof` styles stay in `styles.css` for a later release.
+   - Right: name **"Clarence Earl Baker Jr"** (large heading); the line **"Product Manager · St. Louis, MO · Open to relocation"** in crimson; three frosted highlight tags (**38** business-critical apps made outage-ready · **97%** fewer device monitoring gaps · **4** monitoring platforms modernized), stacked one per line on phones; then the three-paragraph intro (a larger gray lead line, a paragraph on the path at The Cigna Group, and a short personal line).
 2. **Skills and tools:** heading plus five frosted boxes of rounded tags: Product management, Delivery, Data and analytics, Platforms and tools, AI. Five across on screens 1,200 px and wider, fewer per row on smaller screens, one column on phones.
 3. **Let's chat:** heading and short note on the left; one frosted box on the right with rows for **Email** (Email me button), **LinkedIn** (Connect button), **Phone** (Call me button, **phones only**) and **Location**, separated by thin lines.
 
@@ -92,7 +92,7 @@ Two columns on desktop, stacked on phones.
 - Under the grid: a **GitHub** box, "Here's where you can see my repos and the code behind my projects," with a **View my repos** button → https://github.com/MCVP18?tab=repositories
 
 ### Footer (every page)
-"© 2026 Clarence Baker Jr · St. Louis, MO", then the email address, **LinkedIn and GitHub icons** (gray, crimson on hover, with name tooltips; the words "LinkedIn" and "GitHub" show as a backup if the icons fail to load), and a **Resume** link.
+"© 2026 Clarence Baker Jr · St. Louis, MO", then the email address, **LinkedIn and GitHub icons** (gray, crimson on hover, with name tooltips; the words "LinkedIn" and "GitHub" show as a backup if the icons fail to load), and a **Resume** link. The footer has the same frosted glass as the menu bar (blur, grain, bright top edge, thin top border), with a 50% black layer so it's half as bright. Its links get the crimson glow on hover and Tab key focus: a text glow on the email and Resume links, and a glow around the LinkedIn and GitHub icons.
 
 ### Links
 - **Every link that leaves the site or opens a file opens in a new tab** (`target="_blank" rel="noopener noreferrer"`). That covers LinkedIn, GitHub, "View my repos", both prototypes, both case studies and all three Resume buttons. Only the menu links (which switch pages inside the site) and the Email/Call links (which open the email or phone app) stay in the same tab. Add a check for this to the testing in section 9.
@@ -116,6 +116,7 @@ The site uses a **dark theme only**: no light mode and no theme switch.
 | Lighter crimson for **small** crimson text (links, "See more", box labels, role line, list markers) | `#ef4f69` (meets readability contrast on the dark boxes) |
 | Frosted red button fill | `rgba(220,20,60,.62)`, solid `#dc143c` on hover |
 | Light crimson tint (hovers) | `rgba(220,20,60,.16)` |
+| Crimson glow on hover and Tab key focus (buttons, menu tabs, CB logo, "See more", project previews, footer icons) | `0 0 12px rgba(239,79,105,.6), 0 0 30px rgba(220,20,60,.35)`; "View" links and the footer's email and Resume links use a matching text glow and turn `#ff7088`. Fades in over 0.2 s. |
 | Current menu tab: solid red with white text (`--active`) | `rgba(220,20,60,.62)` |
 
 ### Frosted-glass recipe
@@ -126,7 +127,7 @@ Used on the menu bar, every box and card, the highlight tags and all buttons:
 - A fine **grain texture** laid over the surface: an inline SVG noise pattern in a `::before` layer (copy it from the demo)
 
 ### Type
-- Bold (700) only where it counts: headings, the name, the role line, menu links, buttons, "See more", box titles and labels, contact values, migration names and moves, project card links and the plain-English project line. Set by the last section of `styles.css`. Everything else is regular weight. The CB logo is Spectral 800 with a 2 px crimson outline.
+- Bold (700) only where it counts: headings, the name, the role line, menu links, buttons, "See more", box titles and labels, contact values, migration names and moves, project card links, the plain-English project line and the big highlight numbers. Set by the last section of `styles.css`. Everything else is regular weight. The CB logo is Spectral 800 with a 2 px crimson outline.
 - Headings: Spectral 700. Page titles 28–40 px, the name 34–56 px (scales with screen width).
 - Body: Inter 400, 16 px, line height 1.6, lines under about 70 characters.
 - Smallest text: 12.5 px (skill tags on phones). Nothing smaller.
