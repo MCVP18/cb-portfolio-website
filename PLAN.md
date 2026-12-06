@@ -59,7 +59,7 @@ The site is one HTML file with **three pages** shown one at a time: **Home, Expe
 
 ### Menu bar (every page)
 - Left: **"Clarence Baker Jr"** (short name; links to `#home`).
-- Right: **Home, Experience, Projects, Contact**, then a crimson **Resume** button.
+- Right: **Home, Experience, Projects, Contact** in white text, then a crimson **Resume** button.
 - The current page's link is highlighted in solid red with white text.
 - **Contact** goes to the Home page and scrolls to the "Let's chat" section; "Contact" stays highlighted.
 - Sticky at the top of the screen with a frosted-glass look. Gains a soft shadow once the page is scrolled.
