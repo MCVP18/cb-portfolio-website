@@ -58,7 +58,7 @@ Keep `reference/` and `screenshots/` out of the published site (either move them
 The site is one HTML file with **three pages** shown one at a time: **Home, Experience and Projects.** Switching pages uses the part of the address after `#` (`#home`, `#experience`, `#projects`). Copy all text exactly from the demo.
 
 ### Menu bar (every page)
-- Left: **"Clarence Baker Jr"** (short name; links to `#home`).
+- Left: the **CB logo** (white letters on a red rounded square, the same red as the Resume button, with a crimson outline; turns full crimson on hover and Tab; links to `#home`).
 - Right: **Home, Experience, Projects, Contact** in white text, then a crimson **Resume** button.
 - The current page's link is highlighted in solid red with white text.
 - **Contact** goes to the Home page and scrolls to the "Let's chat" section; "Contact" stays highlighted.
@@ -67,7 +67,7 @@ The site is one HTML file with **three pages** shown one at a time: **Home, Expe
 ### Home
 1. **About section** (two columns on desktop):
    - Left: photo (rounded, 4:5 shape), then two stacked full-width buttons: **See my experience** (solid crimson) and **See my projects** (outlined).
-   - Right: name **"Clarence Earl Baker Jr"** (large heading); the line **"Product Manager · St. Louis, MO · Open to relocation"** in crimson; three frosted highlight tags (**38** business-critical apps made outage-ready · **97%** fewer device monitoring gaps · **4** monitoring platforms modernized), stacked one per line on phones; then the three-paragraph intro (a larger gray lead line, a paragraph on the path at The Cigna Group, and a short personal line).
+   - Right: name **"Clarence Earl Baker Jr"** (large heading); the line **"Product Manager · St. Louis, MO · Open to relocation"** in crimson; three frosted highlight tags (**38** business-critical apps made outage-ready · **97%** reduction in device discovery issues (7,770+ to 200) · **4** monitoring platforms modernized). They follow the same no-clipping rules as the skill tags: each box is only as wide as its number and label (never wider than the column), boxes sit side by side and wrap to new rows, a label wraps to a second line only when it would otherwise run past its box, and "7,770+ to 200" never splits; then the three-paragraph intro (a larger gray lead line, a paragraph on the path at The Cigna Group, and a short personal line).
 2. **Skills and tools:** heading plus five frosted boxes of rounded tags: Product management, Delivery, Data and analytics, Platforms and tools, AI. Five across on screens 1,200 px and wider, fewer per row on smaller screens, one column on phones.
 3. **Let's chat:** heading and short note on the left; one frosted box on the right with rows for **Email** (Email me button), **LinkedIn** (Connect button), **Phone** (Call me button, **phones only**) and **Location**, separated by thin lines.
 
