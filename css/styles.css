@@ -8,7 +8,7 @@
      4. Frosted-glass look       9. Projects page
      5. Home: about me          10. Footer
                                 11. Phone and tablet adjustments
-                                12. Bold text everywhere (keep last)
+                                12. Bold where it counts (keep last)
    ========================================================================== */
 
 
@@ -247,6 +247,7 @@ nav a:not(.btn):not([aria-current]):not(:hover) { box-shadow: none; backdrop-fil
 .pro-list { display: grid; gap: 20px; }
 .pro h3 { margin-bottom: 6px; }
 .pro-when { margin: -2px 0 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
+.pro-plain { margin: -2px 0 6px; font-size: 15px; color: var(--accent-text); }   /* plain-English line under a project title */
 .desc { color: var(--muted); }
 .pro .desc { margin-bottom: 0; max-width: none; }   /* fills its card */
 
@@ -383,9 +384,12 @@ footer { border-top: 1px solid var(--line); background: var(--panel); }
 
 
 /* --------------------------------------------------------------------------
-   12. Bold text everywhere
-   Every piece of text uses the bold weight (700). The CB logo is heavier
-   still (800, set in section 3). Keep this section last in the file so it
-   wins over the weights above.
+   12. Bold where it counts
+   Paragraphs, bullets, skill tags, dates and small labels use regular
+   weight so long text is easy to read. Headings, the name, the role line,
+   menu links, buttons, "See more", box titles and labels, contact values,
+   the migration names and moves, project card links and the plain-English
+   project line are bold (700). The CB logo is 800 (set in section 3).
+   Keep this section last in the file so it wins over the weights above.
    -------------------------------------------------------------------------- */
-body, body *:not(.brand) { font-weight: 700; }
+h1, h2, h3, .role-line, nav a, .btn, .more summary, .traits b, .way b, .inner h4, .sys-head b, .sys-move, .mini a, .pro-plain { font-weight: 700; }
