@@ -47,7 +47,7 @@ Keep `reference/` and `screenshots/` out of the published site (either move them
 ## 4. Technology
 
 - **HTML, CSS and JavaScript only.** No frameworks or build step.
-- **Fonts:** Google Fonts. **Spectral** (weights 700, 800) for headings, the name and the CB logo; **Inter** (700) for everything else. All text is bold (700); the CB logo is 800. Copy the exact `<link>` tags from the demo.
+- **Fonts:** Google Fonts. **Spectral** (weights 700, 800) for headings, the name and the CB logo; **Inter** (400, 500, 700) for everything else. Body text is regular weight; headings, menu, buttons and labels are bold (700); the CB logo is 800. Copy the exact `<link>` tags from the demo.
 - **Icons:** Font Awesome 6.5.1 brand icons, loaded as two deferred scripts from cdnjs (`brands.min.js` and `fontawesome.min.js`), exactly as in the demo. Used only for the LinkedIn and GitHub icons in the footer.
 - **Hosting:** GitHub Pages (free). See section 10.
 
@@ -67,7 +67,7 @@ The site is one HTML file with **three pages** shown one at a time: **Home, Expe
 ### Home
 1. **About section** (two columns on desktop):
    - Left: photo (rounded, 4:5 shape), then two stacked full-width buttons: **See my experience** (solid crimson) and **See my projects** (outlined).
-   - Right: name **"Clarence Earl Baker Jr"** (large heading); the line **"Product Manager · St. Louis, MO · Open to relocation"** in crimson; three frosted highlight tags (**38** critical apps onboarded · **97%** fewer open issues · **4** platform migrations); then the three-paragraph intro.
+   - Right: name **"Clarence Earl Baker Jr"** (large heading); the line **"Product Manager · St. Louis, MO · Open to relocation"** in crimson; then the three-paragraph intro (a larger gray lead line, a paragraph on the path at The Cigna Group, and a short personal line). The highlight tags (38 / 97% / 4) were removed for now; their `.proof` styles stay in `styles.css` for a later release.
 2. **Skills and tools:** heading plus five frosted boxes of rounded tags: Product management, Delivery, Data and analytics, Platforms and tools, AI. Five across on screens 1,200 px and wider, fewer per row on smaller screens, one column on phones.
 3. **Let's chat:** heading and short note on the left; one frosted box on the right with rows for **Email** (Email me button), **LinkedIn** (Connect button), **Phone** (Call me button, **phones only**) and **Location**, separated by thin lines.
 
@@ -77,13 +77,13 @@ The site is one HTML file with **three pages** shown one at a time: **Home, Expe
   - **The Cigna Group** (Feb 2023 – Nov 2026 · St. Louis, MO), with a one-sentence description, then three role cards: Agile Product Manager, Application Developer, Data Analyst.
   - **SSM Integrated Health Technologies** (May 2022 – Aug 2022 · St. Louis, MO): Application Rationalization Intern.
   - **Edward Jones** (Jul 2021 – Jan 2022 · Remote): Service Division Co-op.
-- **Each role card:** dates plus the area worked in (small gray text, left column); job title as the heading; a one-line summary; a **See more** button that opens two boxes side by side, **Responsibilities** and **Achievements** (bulleted). The button changes to **See less**, and its arrow flips.
+- **Each role card:** dates plus the area worked in (small gray text, left column); job title as the heading; a one-line summary; a **See more** button that opens two boxes side by side, **Responsibilities** and **Achievements** (bulleted). The Agile Product Manager role shows **Achievements** first, then 4 Responsibilities. The button changes to **See less**, and its arrow flips.
 
 ### Projects
 Two columns on desktop, stacked on phones.
 
 - **Professional projects** (left, wider column), each card with title, dates, description and a **See more** button that reveals **What I did** and **What the outcome was** side by side:
-  1. **BC1 Functional SLO and MINC Initiative** (Aug 2025 – Nov 2026)
+  1. **BC1 Functional SLO and MINC Initiative** (Aug 2025 – Nov 2026), with a crimson plain-English line under the title: "A reliability program for the company's most business-critical applications"
   2. **Monitoring Platform Modernization Program** (May 2025 – Mar 2026). Its "See more" also shows a **"The four migrations"** box: a two-column grid (one column on phones) listing Assure1, SevOne, Tivoli and Prognosis, each with its system change, dates, what it does and its result.
 - **Personal projects** (right column), three cards stacked full width (each has a moving preview at the top; the portfolio card's shows the site on a phone screen, switching pages and opening a "See more" section):
   1. **Brightwater Market Case Study:** links **View prototype →** (https://mcvp18.github.io/brightwater-market-alert/) and **View case study →** (the PDF in `assets/`)
@@ -126,9 +126,9 @@ Used on the menu bar, every box and card, the highlight tags and all buttons:
 - A fine **grain texture** laid over the surface: an inline SVG noise pattern in a `::before` layer (copy it from the demo)
 
 ### Type
-- All text is bold (700), set by the last section of `styles.css`. The CB logo is Spectral 800 with a 2 px crimson outline.
+- Bold (700) only where it counts: headings, the name, the role line, menu links, buttons, "See more", box titles and labels, contact values, migration names and moves, project card links and the plain-English project line. Set by the last section of `styles.css`. Everything else is regular weight. The CB logo is Spectral 800 with a 2 px crimson outline.
 - Headings: Spectral 700. Page titles 28–40 px, the name 34–56 px (scales with screen width).
-- Body: Inter 700, 16 px, line height 1.6, lines under about 70 characters.
+- Body: Inter 400, 16 px, line height 1.6, lines under about 70 characters.
 - Smallest text: 12.5 px (skill tags on phones). Nothing smaller.
 
 ### Layout
