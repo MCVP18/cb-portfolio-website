@@ -8,6 +8,7 @@
      4. Frosted-glass look       9. Projects page
      5. Home: about me          10. Footer
                                 11. Phone and tablet adjustments
+                                12. Bold text everywhere (keep last)
    ========================================================================== */
 
 
@@ -102,8 +103,8 @@ header.raised { box-shadow: inset 0 1px 0 var(--frost-hi), var(--lift); }
 
 .bar { max-width: 1680px; margin: 0 auto; padding: 10px max(3vw,16px); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 
-/* "CB" logo on the left: crimson letters in a rounded square, like the browser-tab icon */
-.brand { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 2px 0 0; margin-right: auto; border: 1px solid var(--accent); border-radius: 10px; font: 700 20px/1 Spectral, Georgia, serif; letter-spacing: -.02em; color: var(--accent-text); text-decoration: none; }
+/* "CB" logo on the left: bold crimson letters in a rounded square, like the browser-tab icon */
+.brand { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 2px 0 0; margin-right: auto; border: 2px solid var(--accent); border-radius: 10px; font: 800 21px/1 Spectral, Georgia, serif; letter-spacing: -.02em; color: var(--accent-text); text-decoration: none; }
 .brand:hover { background: var(--tint); }
 
 /* Menu links */
@@ -379,3 +380,12 @@ footer { border-top: 1px solid var(--line); background: var(--panel); }
 @media (prefers-reduced-motion: reduce) {
   .page.on { animation: none; }
 }
+
+
+/* --------------------------------------------------------------------------
+   12. Bold text everywhere
+   Every piece of text uses the bold weight (700). The CB logo is heavier
+   still (800, set in section 3). Keep this section last in the file so it
+   wins over the weights above.
+   -------------------------------------------------------------------------- */
+body, body *:not(.brand) { font-weight: 700; }

@@ -47,7 +47,7 @@ Keep `reference/` and `screenshots/` out of the published site (either move them
 ## 4. Technology
 
 - **HTML, CSS and JavaScript only.** No frameworks or build step.
-- **Fonts:** Google Fonts. **Spectral** (weights 500, 600) for headings and the name; **Inter** (400, 500, 600) for everything else. Copy the exact `<link>` tags from the demo.
+- **Fonts:** Google Fonts. **Spectral** (weights 700, 800) for headings, the name and the CB logo; **Inter** (700) for everything else. All text is bold (700); the CB logo is 800. Copy the exact `<link>` tags from the demo.
 - **Icons:** Font Awesome 6.5.1 brand icons, loaded as two deferred scripts from cdnjs (`brands.min.js` and `fontawesome.min.js`), exactly as in the demo. Used only for the LinkedIn and GitHub icons in the footer.
 - **Hosting:** GitHub Pages (free). See section 10.
 
@@ -126,8 +126,9 @@ Used on the menu bar, every box and card, the highlight tags and all buttons:
 - A fine **grain texture** laid over the surface: an inline SVG noise pattern in a `::before` layer (copy it from the demo)
 
 ### Type
-- Headings: Spectral 600. Page titles 28–40 px, the name 34–56 px (scales with screen width).
-- Body: Inter 16 px, line height 1.6, lines under about 70 characters.
+- All text is bold (700), set by the last section of `styles.css`. The CB logo is Spectral 800 with a 2 px crimson outline.
+- Headings: Spectral 700. Page titles 28–40 px, the name 34–56 px (scales with screen width).
+- Body: Inter 700, 16 px, line height 1.6, lines under about 70 characters.
 - Smallest text: 12.5 px (skill tags on phones). Nothing smaller.
 
 ### Layout
