@@ -50,6 +50,7 @@ Line numbers refer to `css/styles.css` unless another file is named.
   - list bullets
   - keyboard focus outlines (`:focus-visible`)
 - [ ] **Comments:** update the comments that say "crimson" or "red" (lines 26–30, 106, 116 and 397) and the "red, green, blue" note in `js/script.js`.
+- [x] **Portfolio card preview (follow-up):** `assets/portfolio-preview.gif` and `.png` were re-recorded in blue with `.claude/record-phone-preview.ps1` (stage: `.claude/record-phone-preview.html`), and the card's `?v=` went from 6 to 7. Run the script again after any visual change to the site.
 
 ## 4. Questions for Clarence before starting
 
