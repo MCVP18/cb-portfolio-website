@@ -63,7 +63,7 @@
 
  /* ------------------------------------------------------------------------
     3. Background dots
-    Crimson dots drift slowly on a <canvas> behind the page. Dots that are
+    Blue dots drift slowly on a <canvas> behind the page. Dots that are
     close together are joined by faint lines, and dots near the mouse
     drift toward it. If the visitor's device asks for reduced motion,
     one still picture is drawn instead.
@@ -76,7 +76,7 @@
  const PHONE_DOTS = 65;    // number of dots on phones (screens under 600 px wide)
  const MAX_DOTS = 180;     // most dots on larger screens
  const SPACING = 8000;     // one dot per this many square pixels of screen (smaller = more dots)
- const lineColor = '220,60,90', dotFill = '220,20,60';   // red, green, blue
+ const lineColor = '90,170,255', dotFill = '59,156,255';   // red, green, blue
 
  const c = document.getElementById('net'), x = c.getContext('2d');
  const still = matchMedia('(prefers-reduced-motion: reduce)');
