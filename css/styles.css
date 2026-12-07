@@ -23,11 +23,11 @@
   --bg: #000000;                    /* page background */
   --ink: #f1f1f3;                   /* main text */
   --muted: #a3a5ad;                 /* secondary (gray) text */
-  --accent: #dc143c;                /* crimson: buttons, outlines, big numbers */
-  --accent-text: #ef4f69;           /* lighter crimson for small crimson text */
-  --accent-frost: rgba(220,20,60,.62); /* see-through crimson button fill */
-  --tint: rgba(220,20,60,.16);      /* light crimson: hovers */
-  --active: rgba(220,20,60,.62);    /* solid red behind the current menu tab */
+  --accent: #3b9cff;                /* blue: buttons, outlines, big numbers */
+  --accent-text: #7ab8ff;           /* lighter blue for small blue text */
+  --accent-frost: rgba(59,156,255,.62); /* see-through blue button fill */
+  --tint: rgba(59,156,255,.16);      /* light blue: hovers */
+  --active: rgba(59,156,255,.62);    /* solid blue behind the current menu tab */
 
   /* Lines and panels */
   --line: #22191b;                  /* footer top border */
@@ -44,7 +44,7 @@
   --chip: rgba(255,255,255,.05);    /* fill of the rounded skill tags */
 
   /* Soft shadow under the menu bar (once scrolled) and the photo */
-  --lift: 0 8px 30px rgba(0,0,0,.7), 0 1px 0 rgba(220,20,60,.18);
+  --lift: 0 8px 30px rgba(0,0,0,.7), 0 1px 0 rgba(59,156,255,.18);
 }
 
 
@@ -65,7 +65,7 @@ header, main, footer { position: relative; z-index: 1; }
 
 a { color: var(--accent-text); }
 
-/* Crimson outline when moving around the page with the keyboard (Tab key) */
+/* Blue outline when moving around the page with the keyboard (Tab key) */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 /* Main content area: at most 1,240 px wide, centered */
@@ -103,34 +103,34 @@ header.raised { box-shadow: inset 0 1px 0 var(--frost-hi), var(--lift); }
 
 .bar { max-width: 1680px; margin: 0 auto; padding: 10px max(3vw,16px); display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 
-/* "CB" logo on the left: bold white letters on a red rounded square (same red as the Resume button) */
+/* "CB" logo on the left: bold white letters on a blue rounded square (same blue as the Resume button) */
 .brand { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 2px 0 0; margin-right: auto; border: 2px solid var(--accent); border-radius: 10px; font: 800 21px/1 Spectral, Georgia, serif; letter-spacing: -.02em; background: var(--accent-frost); color: #fff; text-decoration: none; }
 .brand { transition: background .2s, box-shadow .2s; }
-.brand:hover, .brand:focus-visible { background: var(--accent); box-shadow: 0 0 12px rgba(239,79,105,.6), 0 0 30px rgba(220,20,60,.35); }   /* same crimson glow as the buttons */
+.brand:hover, .brand:focus-visible { background: var(--accent); box-shadow: 0 0 12px rgba(122,184,255,.6), 0 0 30px rgba(59,156,255,.35); }   /* same blue glow as the buttons */
 
 /* Menu links */
 nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
 nav a { color: var(--ink); text-decoration: none; font-weight: 500; padding: 10px 12px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; }
 nav a:hover { color: var(--ink); }
 nav a:hover:not(.btn) { background: var(--frost); }
-/* The current page: solid red with white text, also while hovered (keep after the hover rule) */
+/* The current page: solid blue with white text, also while hovered (keep after the hover rule) */
 nav a[aria-current=page], nav a[aria-current=page]:hover { color: #fff; background: var(--active); }
 nav a:not(.btn):not([aria-current]):not(:hover):not(:focus-visible) { box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-/* Menu tabs: the same soft crimson glow as the buttons, on hover and Tab key focus */
+/* Menu tabs: the same soft blue glow as the buttons, on hover and Tab key focus */
 nav a:not(.btn) { transition: background .2s, box-shadow .2s; }
-nav a:not(.btn):hover, nav a:not(.btn):focus-visible { box-shadow: inset 0 1px 0 var(--frost-hi), 0 0 12px rgba(239,79,105,.6), 0 0 30px rgba(220,20,60,.35); }
+nav a:not(.btn):hover, nav a:not(.btn):focus-visible { box-shadow: inset 0 1px 0 var(--frost-hi), 0 0 12px rgba(122,184,255,.6), 0 0 30px rgba(59,156,255,.35); }
 
-/* Buttons: "primary" is solid crimson, "ghost" is outlined */
+/* Buttons: "primary" is solid blue, "ghost" is outlined */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 10px; font: 600 15px/1 Inter, sans-serif; text-decoration: none; border: 1px solid var(--accent); cursor: pointer; }
 .btn.primary { background: var(--accent-frost); color: #fff; border-color: var(--accent); }
 .btn.primary:hover { background: var(--accent); }
 .btn.ghost { background: var(--frost); color: var(--accent-text); }
 .btn.ghost:hover { background: var(--tint); }
 
-/* Every button: the same soft crimson glow as links, previews and "See more"
+/* Every button: the same soft blue glow as links, previews and "See more"
    (keeps the frosted top edge) */
 .btn { transition: background .2s, box-shadow .2s; }
-.btn:hover, .btn:focus-visible { box-shadow: inset 0 1px 0 var(--frost-hi), 0 0 12px rgba(239,79,105,.6), 0 0 30px rgba(220,20,60,.35); }
+.btn:hover, .btn:focus-visible { box-shadow: inset 0 1px 0 var(--frost-hi), 0 0 12px rgba(122,184,255,.6), 0 0 30px rgba(59,156,255,.35); }
 
 
 /* --------------------------------------------------------------------------
@@ -159,7 +159,7 @@ nav a:not(.btn):hover, nav a:not(.btn):focus-visible { box-shadow: inset 0 1px 0
 .role-line { margin: -4px 0 20px; font-size: clamp(17px,1.7vw,20px); font-weight: 600; color: var(--accent-text); letter-spacing: .01em; }
 .role-line .dot { color: var(--muted); margin: 0 10px; }
 
-/* Highlight stats (38 / 97% / 4 / 3): a big crimson number with its label to the right.
+/* Highlight stats (38 / 97% / 4 / 3): a big blue number with its label to the right.
    Same no-clipping rules as the skill tags: each box is only as wide as its number and label (never wider than the column), boxes sit side by side and wrap to new rows, and a label
    wraps onto a second line only when it would otherwise run past the edge of its box */
 .proof { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -208,7 +208,7 @@ nav a:not(.btn):hover, nav a:not(.btn):focus-visible { box-shadow: inset 0 1px 0
 
 /* --------------------------------------------------------------------------
    8. Experience page
-   Company groups (crimson line on the left) with role cards below.
+   Company groups (blue line on the left) with role cards below.
    -------------------------------------------------------------------------- */
 /* Page heading with the "View resume" button on the right */
 .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
@@ -233,8 +233,8 @@ nav a:not(.btn):hover, nav a:not(.btn):focus-visible { box-shadow: inset 0 1px 0
 .more summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--accent); color: var(--accent-text); font-weight: 600; font-size: 15px; cursor: pointer; user-select: none; background: var(--frost); }
 .more summary::-webkit-details-marker { display: none; }   /* hides the default triangle */
 .more summary { transition: background .2s, box-shadow .2s; }
-/* Same soft crimson glow as the Projects page links and previews */
-.more summary:hover, .more summary:focus-visible { background: var(--tint); box-shadow: 0 0 12px rgba(239,79,105,.6), 0 0 30px rgba(220,20,60,.35); }
+/* Same soft blue glow as the Projects page links and previews */
+.more summary:hover, .more summary:focus-visible { background: var(--tint); box-shadow: 0 0 12px rgba(122,184,255,.6), 0 0 30px rgba(59,156,255,.35); }
 .more summary svg { width: 16px; height: 16px; transition: transform .2s; }
 .more[open] summary svg { transform: rotate(180deg); }      /* flips the arrow when open */
 .more .t-close, .more[open] .t-open { display: none; }      /* swaps "See more" for "See less" */
@@ -292,18 +292,18 @@ nav a:not(.btn):hover, nav a:not(.btn):focus-visible { box-shadow: inset 0 1px 0
 .mini a { font-weight: 600; text-decoration: none; font-size: 15px; margin-top: 8px; }
 .mini-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 
-/* "View prototype", "View case study" and "View on GitHub" links: a soft crimson
+/* "View prototype", "View case study" and "View on GitHub" links: a soft blue
    glow on hover (and when reached with the Tab key) */
 .mini a:not(.preview) { transition: color .2s, text-shadow .2s; }
-.mini a:not(.preview):hover, .mini a:not(.preview):focus-visible { color: #ff7088; text-shadow: 0 0 8px rgba(239,79,105,.8), 0 0 20px rgba(220,20,60,.5); }
+.mini a:not(.preview):hover, .mini a:not(.preview):focus-visible { color: #a3cfff; text-shadow: 0 0 8px rgba(122,184,255,.8), 0 0 20px rgba(59,156,255,.5); }
 
 /* Case study cards with a preview take the full width of the column */
 .mini.wide { grid-column: 1 / -1; }
 
 /* Moving preview at the top of a project card (links to the prototype) */
 .mini a.preview { display: block; margin: 0 0 14px; border-radius: 10px; overflow: hidden; border: 1px solid var(--card-edge); line-height: 0; transition: border-color .2s, box-shadow .2s; }
-/* Same soft crimson glow as the "View" links, around the preview's edge */
-.mini a.preview:hover, .mini a.preview:focus-visible { border-color: var(--accent-text); box-shadow: 0 0 12px rgba(239,79,105,.6), 0 0 30px rgba(220,20,60,.35); }
+/* Same soft blue glow as the "View" links, around the preview's edge */
+.mini a.preview:hover, .mini a.preview:focus-visible { border-color: var(--accent-text); box-shadow: 0 0 12px rgba(122,184,255,.6), 0 0 30px rgba(59,156,255,.35); }
 .preview img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 
 
@@ -318,16 +318,16 @@ footer::before { content: ""; position: absolute; inset: 0; background-image: ur
 footer .foot { position: relative; }   /* keeps the footer text above the grain */
 .foot { max-width: 1680px; margin: 0 auto; padding: 22px max(3vw,16px); display: flex; gap: 12px 28px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: 14px; }
 .foot a { color: var(--muted); }
-/* Email and Resume links: the same soft crimson glow as the "View" links on the
+/* Email and Resume links: the same soft blue glow as the "View" links on the
    Projects page, on hover and Tab key focus */
 .foot a:not(.ico) { transition: color .2s, text-shadow .2s; }
-.foot a:not(.ico):hover, .foot a:not(.ico):focus-visible { color: #ff7088; text-shadow: 0 0 8px rgba(239,79,105,.8), 0 0 20px rgba(220,20,60,.5); }
+.foot a:not(.ico):hover, .foot a:not(.ico):focus-visible { color: #a3cfff; text-shadow: 0 0 8px rgba(122,184,255,.8), 0 0 20px rgba(59,156,255,.5); }
 .foot .sp { margin-right: auto; }
 
-/* LinkedIn and GitHub icons: gray, crimson on hover */
+/* LinkedIn and GitHub icons: gray, blue on hover */
 .foot .ico { display: inline-grid; place-items: center; min-width: 44px; width: auto; padding: 0 4px; height: 44px; margin: -12px -6px; border-radius: 10px; text-decoration: none; color: var(--muted); transition: color .2s, background .2s, box-shadow .2s; }
-/* LinkedIn and GitHub icons: the same crimson glow as the buttons and CB logo */
-.foot .ico:hover, .foot .ico:focus-visible { color: var(--accent-text); background: var(--tint); box-shadow: 0 0 12px rgba(239,79,105,.6), 0 0 30px rgba(220,20,60,.35); }
+/* LinkedIn and GitHub icons: the same blue glow as the buttons and CB logo */
+.foot .ico:hover, .foot .ico:focus-visible { color: var(--accent-text); background: var(--tint); box-shadow: 0 0 12px rgba(122,184,255,.6), 0 0 30px rgba(59,156,255,.35); }
 .foot .ico svg { width: 22px; height: 22px; }
 
 /* Backup words "LinkedIn" / "GitHub", hidden once the icon loads */
@@ -394,7 +394,7 @@ footer .foot { position: relative; }   /* keeps the footer text above the grain 
 }
 
 /* Phones 410 px and under: each menu link borrows 2 px from the gap on each
-   side, so the red highlight on the current tab has room around "Experience" */
+   side, so the blue highlight on the current tab has room around "Experience" */
 @media (max-width: 410px) {
   nav a:not(.btn) { padding-left: 0; padding-right: 0; margin: 0 -2px; }
 }
