@@ -242,9 +242,10 @@ nav a:not(.btn):hover, nav a:not(.btn):focus-visible { box-shadow: inset 0 1px 0
 
 /* Responsibilities and Achievements boxes, side by side */
 .detail { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 14px; }
-.detail ul { margin: 0; padding-left: 18px; font-size: 15px; }
-.detail li { margin-bottom: 6px; }
-.detail li::marker { color: var(--accent-text); }
+/* Same bullets in the Professional Projects "What I did" / "What the outcome was" boxes */
+.detail ul, .pair ul { margin: 0; padding-left: 18px; font-size: 15px; }
+.detail li, .pair li { margin-bottom: 6px; }
+.detail li::marker, .pair li::marker { color: var(--accent-text); }
 
 
 /* --------------------------------------------------------------------------
